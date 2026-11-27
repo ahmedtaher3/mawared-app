@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل تطبيق موارد</title>
+<script>
+  // ponytail: the only two values to edit. Android = latest GitHub Release asset, stable forever.
+  const IOS = "";
+  const ANDROID = "https://github.com/ahmedtaher3/mawared-app/releases/latest/download/MawaredHR.apk";
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (ua.includes("Macintosh") && navigator.maxTouchPoints > 1);
+  if (isIOS && IOS) location.replace(IOS);
+  else if (/Android/.test(ua)) location.replace(ANDROID);
+  document.addEventListener("DOMContentLoaded", () => {
+    if (IOS) document.getElementById("ios").href = IOS;
+    else document.getElementById("ios").replaceWith("نسخة الآيفون قريبًا");
+    document.getElementById("android").href = ANDROID;
+  });
+</script>
+<style>
+  :root { --bg:#f6f7f9; --fg:#1b1f24; --btn:#0b5cad; --btn-fg:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --fg:#e8eaed; --btn:#3d8bdb; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+         font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; text-align:center; padding:16px; box-sizing:border-box; }
+  a { display:block; margin:12px auto; padding:14px 24px; max-width:280px; border-radius:10px;
+      background:var(--btn); color:var(--btn-fg); text-decoration:none; font-size:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>تطبيق موارد</h1>
+  <p>اختار نوع موبايلك:</p>
+  <a id="ios" href="#">تحميل للآيفون</a>
+  <a id="android" href="#">تحميل للأندرويد</a>
+</main>
+</body>
+</html>
